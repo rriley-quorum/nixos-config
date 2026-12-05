@@ -37,7 +37,7 @@ let
   '';
 
   agents-shire = pkgs.callPackage ./pkgs/agents-shire { };
-  pi-coding-agent = pkgs.callPackage ./pkgs/pi-coding-agent { };
+  freehand = pkgs.callPackage ./pkgs/freehand { };
   beads = pkgs.callPackage ./pkgs/beads { };
 
 in
@@ -97,7 +97,7 @@ in
     nodePackages.typescript-language-server
     pnpm
     agents-shire
-    pi-coding-agent
+    freehand
     beads
     # claude-code
 
