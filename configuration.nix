@@ -114,6 +114,23 @@
     users.ryanr = import ./home.nix;
   };
 
+  # herdr-wsl: Windows reaches this distro over ssh on loopback only.
+  services.openssh = {
+    enable = true;
+    openFirewall = false;
+    ports = [ 2222 ];
+    listenAddresses = [ { addr = "127.0.0.1"; port = 2222; } ];
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+
+  users.users.ryanr.openssh.authorizedKeys.keys = [
+    ''from="127.0.0.1,::1" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB28v21aMzSv8GuUyobskmgWfmfJMZxnzRAwoiElvDH+ herdr-wsl''
+  ];
+
   system.stateVersion = "25.11";
 
   # CVE-2026-31431
